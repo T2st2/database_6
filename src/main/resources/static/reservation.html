@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>예약 완료 | StayGrid</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    .complete-container {
+      max-width: 900px;
+      margin: 55px auto 90px;
+      padding: 0 20px;
+    }
+
+    .complete-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .complete-icon {
+      width: 65px;
+      height: 65px;
+      border: 2px solid #555;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+      color: #444;
+    }
+
+    .complete-heading h1 {
+      font-size: 30px;
+      margin-bottom: 13px;
+    }
+
+    .complete-heading p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .reservation-number {
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 23px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .reservation-number p {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 9px;
+    }
+
+    .reservation-number strong {
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .info-card {
+      border: 1px solid #e4e4e4;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 22px;
+      background: white;
+    }
+
+    .info-card h2 {
+      font-size: 19px;
+      margin-bottom: 23px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .hotel-summary {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hotel-summary img {
+      width: 210px;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 9px;
+    }
+
+    .hotel-summary h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .hotel-summary p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 11px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 11px 0;
+      font-size: 14px;
+    }
+
+    .info-row span:first-child {
+      color: #777;
+    }
+
+    .info-row strong {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .room-detail {
+      padding: 18px;
+      background: #f7f7f7;
+      border-radius: 9px;
+      margin-bottom: 13px;
+    }
+
+    .room-detail h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .payment-total {
+      border-top: 1px solid #ddd;
+      margin-top: 15px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .payment-total strong {
+      font-size: 26px;
+    }
+
+    .payment-status {
+      color: #444;
+      font-weight: 700;
+    }
+
+    .complete-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .complete-buttons a {
+      padding: 15px 35px;
+      border-radius: 8px;
+      font-size: 15px;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+
+    .home-button {
+      background: white;
+    }
+
+    .lookup-button {
+      background: #333;
+      color: white;
+      border-color: #333 !important;
+    }
+
+    @media (max-width: 650px) {
+      .hotel-summary {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hotel-summary img {
+        width: 100%;
+      }
+
+      .info-card {
+        padding: 20px;
+      }
+
+      .complete-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header class="header">
+    <a href="/index.html" class="logo">▦ StayGrid</a>
+
+    <nav>
+      <a href="/search.html">호텔찾기</a>
+      <a href="/reservation.html">예약조회</a>
+      <a href="#">고객센터</a>
+    </nav>
+
+    <div class="header-buttons">
+                <a href="/index.html" class="btn-dark">로그아웃</a>
+        <a href="/mypage.html" class="btn-outline">마이페이지</a>
+    </div>
+  </header>
+
+  <main class="complete-container">
+
+    <!-- 예약 완료 메시지 -->
+    <div class="complete-heading">
+      <div class="complete-icon">✓</div>
+      <h1>예약이 완료되었습니다!</h1>
+      <p>힐튼 경주 예약이 정상적으로 완료되었습니다.</p>
+      <p>예약 정보를 아래에서 확인해 주세요.</p>
+    </div>
+
+    <!-- 예약번호 -->
+    <div class="reservation-number">
+      <p>예약번호</p>
+      <strong>SG-20261212-001</strong>
+    </div>
+
+    <!-- 호텔 정보 -->
+    <section class="info-card">
+      <h2>호텔 정보</h2>
+
+      <div class="hotel-summary">
+        <img src="/images/hotel1.jpg" alt="힐튼 경주">
+
+        <div>
+          <h3>힐튼 경주</h3>
+          <p>경상북도 경주시 보문로 484-7</p>
+          <p>체크인: 2026년 12월 12일 (토)</p>
+          <p>체크아웃: 2026년 12월 13일 (일)</p>
+          <p>총 1박 2일</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 예약 객실 정보 -->
+    <section class="info-card">
+      <h2>예약 객실 정보</h2>
+
+      <div class="room-detail">
+        <h3>패밀리 스위트</h3>
+        <div class="info-row">
+          <span>객실 수</span>
+          <strong>1개</strong>
+        </div>
+        <div class="info-row">
+          <span>침대 구성</span>
+          <strong>더블베드 2개</strong>
+        </div>
+        <div class="info-row">
+          <span>객실 면적</span>
+          <strong>52㎡</strong>
+        </div>
+        <div class="info-row">
+          <span>투숙 인원</span>
+          <strong>성인 4명</strong>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <span>총 예약 객실</span>
+        <strong>1개</strong>
+      </div>
+    </section>
+
+    <!-- 결제 정보 -->
+    <section class="info-card">
+      <h2>결제 정보</h2>
+
+      <div class="info-row">
+        <span>패밀리 스위트 (1박 × 1개)</span>
+        <strong>₩329,000</strong>
+      </div>
+
+      <div class="info-row">
+        <span>추가 옵션</span>
+        <strong>₩0</strong>
+      </div>
+
+      <div class="info-row">
+        <span>할인 금액</span>
+        <strong>₩0</strong>
+      </div>
+
+      <div class="payment-total">
+        <span>총 결제 금액</span>
+        <strong>₩329,000</strong>
+      </div>
+
+      <div class="info-row">
+        <span>결제 상태</span>
+        <span class="payment-status">결제 완료</span>
+      </div>
+    </section>
+
+    <!-- 버튼 -->
+    <div class="complete-buttons">
+      <a href="/index.html" class="home-button">메인으로 돌아가기</a>
+      <a href="/reservation.html" class="lookup-button">예약 내역 확인</a>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 StayGrid. Hotel Reservation Platform.
+  </footer>
+
+</body>
+</html>

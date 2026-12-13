@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>예약 옵션 선택 | StayGrid</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    body {
+      background: #f7f7f7;
+    }
+
+    .booking-page {
+      max-width: 1320px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+
+    .booking-title {
+      margin-bottom: 24px;
+    }
+
+    .booking-title h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .booking-title p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .booking-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .booking-card {
+      background: #fff;
+      border: 1px solid #e4e4e4;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .booking-card h2 {
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .booking-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .hotel-summary {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hotel-summary img {
+      width: 280px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #eee;
+    }
+
+    .hotel-summary-info h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .hotel-summary-info p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .room-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px;
+      border: 1px solid #ececec;
+      border-radius: 12px;
+      background: #fafafa;
+    }
+
+    .room-box-left h3 {
+      margin-bottom: 10px;
+    }
+
+    .room-box-left p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 7px;
+    }
+
+    .room-box-right {
+      text-align: right;
+      min-width: 150px;
+    }
+
+    .room-box-right small {
+      display: block;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .room-box-right strong {
+      font-size: 26px;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .facility-item {
+      padding: 16px;
+      border: 1px solid #ececec;
+      border-radius: 12px;
+      background: #fafafa;
+    }
+
+    .facility-item strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .facility-item span {
+      display: block;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .option-group {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .option-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .option-title {
+      margin-bottom: 16px;
+    }
+
+    .option-title h3 {
+      margin-bottom: 6px;
+    }
+
+    .option-title p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .option-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .option-row:first-of-type {
+      border-top: none;
+    }
+
+    .option-name {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .option-name small {
+      display: block;
+      font-size: 13px;
+      color: #777;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+
+    .option-price {
+      font-size: 15px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .option-control select {
+      width: 110px;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid #d9d9d9;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 24px;
+      background: #fff;
+      border: 1px solid #e4e4e4;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .summary-card h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .summary-hotel {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .summary-hotel strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .summary-hotel p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #555;
+    }
+
+    .summary-line strong {
+      color: #222;
+      text-align: right;
+    }
+
+    .summary-subitems {
+      margin: 14px 0 18px;
+      padding: 14px;
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 12px;
+    }
+
+    .summary-subitems p {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .summary-subitems p:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-total {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #ddd;
+    }
+
+    .summary-total p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .summary-total strong {
+      font-size: 28px;
+      color: #222;
+    }
+
+    .summary-note {
+      margin-top: 14px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .summary-button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #333;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-button:hover {
+      background: #222;
+    }
+
+    @media (max-width: 1100px) {
+      .booking-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hotel-summary {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hotel-summary img {
+        width: 100%;
+      }
+
+      .facility-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .option-row {
+        grid-template-columns: 1fr;
+      }
+
+      .room-box {
+        flex-direction: column;
+      }
+
+      .room-box-right {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="/index.html" class="logo">▦ StayGrid</a>
+
+    <nav>
+      <a href="/search.html">호텔찾기</a>
+      <a href="/reservation.html">예약조회</a>
+      <a href="#">고객센터</a>
+    </nav>
+
+    <div class="header-buttons">
+      <a href="/mypage.html" class="btn-outline">마이페이지</a>
+      <a href="/index.html" class="btn-dark">로그아웃</a>
+    </div>
+  </header>
+
+  <main class="booking-page">
+    <div class="booking-title">
+      <h1>부대시설 및 옵션 선택</h1>
+      <p>객실 예약과 함께 이용할 옵션을 선택하고 최종 결제 금액을 확인하세요.</p>
+    </div>
+
+    <div class="booking-layout">
+
+      <section class="booking-main">
+
+        <!-- 호텔 정보 -->
+        <div class="booking-card">
+          <h2>예약 호텔 정보</h2>
+
+          <div class="hotel-summary">
+            <img src="/images/hotel1.jpg" alt="힐튼 경주">
+            <div class="hotel-summary-info">
+              <h3>힐튼 경주</h3>
+              <p>경상북도 경주시 보문로 484-7</p>
+              <p>체크인: 2026.12.12 (토)</p>
+              <p>체크아웃: 2026.12.13 (일)</p>
+              <p>총 1박 / 객실 1개 예약</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 객실 정보 -->
+        <div class="booking-card">
+          <h2>예약 객실</h2>
+
+          <div class="room-box">
+            <div class="room-box-left">
+              <h3>패밀리 스위트</h3>
+              <p>침대 구성: 더블베드 2개</p>
+              <p>객실 면적: 52㎡</p>
+              <p>기준 인원: 4명 / 최대 인원: 4명</p>
+              <p>객실 수: 1개</p>
+            </div>
+
+            <div class="room-box-right">
+              <small>1박 / 객실 1개</small>
+              <strong>₩329,000</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 시설 안내 -->
+        <div class="booking-card">
+          <h2>힐튼 경주 부대시설 안내</h2>
+
+          <div class="facility-grid">
+            <div class="facility-item">
+              <strong>수영장</strong>
+              <span>오전권/오후권 선택 가능<br>대인 40,000원 / 소인 35,000원</span>
+            </div>
+
+            <div class="facility-item">
+              <strong>사우나</strong>
+              <span>06:00~22:00<br>대인 16,500원 / 소인 13,500원</span>
+            </div>
+
+            <div class="facility-item">
+              <strong>레스토랑</strong>
+              <span>조식 이용 가능<br>성인 50,000원 / 아동 30,000원</span>
+            </div>
+
+            <div class="facility-item">
+              <strong>주차장</strong>
+              <span>무료 이용 가능</span>
+            </div>
+
+            <div class="facility-item">
+              <strong>피트니스센터</strong>
+              <span>무료 이용 가능<br>남녀 운동복 무료 대여</span>
+            </div>
+
+            <div class="facility-item">
+              <strong>사우나 · 피트니스 · 수영장</strong>
+              <span>이용 여부와 인원을 선택하면 총 금액에 자동 반영됩니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 옵션 선택 -->
+        <div class="booking-card">
+          <h2>옵션 선택</h2>
+
+          <!-- 객실 옵션 -->
+          <div class="option-group">
+            <div class="option-title">
+              <h3>객실 추가 옵션</h3>
+              <p>객실과 함께 신청할 수 있는 옵션입니다.</p>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                인원 추가
+                <small>무료 / 최대 인원 초과 불가 / 상세 이용 호텔 문의</small>
+              </div>
+              <div class="option-price">무료</div>
+              <div class="option-control">
+                <select class="option-select" data-name="인원 추가" data-price="0">
+                  <option value="0">선택 안 함</option>
+                  <option value="1">선택</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                침대 추가(보조 침대)
+                <small>디럭스 트윈 또는 더블 객실에 한하여 가능 / 1개 50,000원</small>
+              </div>
+              <div class="option-price">₩50,000</div>
+              <div class="option-control">
+                <select class="option-select" data-name="침대 추가(보조 침대)" data-price="50000">
+                  <option value="0">0개</option>
+                  <option value="1">1개</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 조식 -->
+          <div class="option-group">
+            <div class="option-title">
+              <h3>조식</h3>
+              <p>레스토랑 조식 옵션입니다.</p>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                조식 성인
+                <small>12세 이상 ~ 성인 / 1인 50,000원</small>
+              </div>
+              <div class="option-price">₩50,000</div>
+              <div class="option-control">
+                <select class="option-select" data-name="조식 성인" data-price="50000">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                조식 아동
+                <small>48개월 이상 ~ 12세 미만 / 1인 30,000원</small>
+              </div>
+              <div class="option-price">₩30,000</div>
+              <div class="option-control">
+                <select class="option-select" data-name="조식 아동" data-price="30000">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 사우나 -->
+          <div class="option-group">
+            <div class="option-title">
+              <h3>사우나</h3>
+              <p>운영시간 06:00~22:00 / 현장 결제 가능하지만 발표용 UI에서는 총액에 함께 표시합니다.</p>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                사우나 대인
+                <small>14세 이상 ~ 성인 / 1인 16,500원</small>
+              </div>
+              <div class="option-price">₩16,500</div>
+              <div class="option-control">
+                <select class="option-select" data-name="사우나 대인" data-price="16500">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                사우나 소인
+                <small>6세 이상 ~ 13세 이하 / 1인 13,500원</small>
+              </div>
+              <div class="option-price">₩13,500</div>
+              <div class="option-control">
+                <select class="option-select" data-name="사우나 소인" data-price="13500">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 수영장 -->
+          <div class="option-group">
+            <div class="option-title">
+              <h3>수영장</h3>
+              <p>이용 시간대에 따라 오전권/오후권을 선택할 수 있습니다.</p>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                수영장 오전권 대인
+                <small>1인 40,000원</small>
+              </div>
+              <div class="option-price">₩40,000</div>
+              <div class="option-control">
+                <select class="option-select" data-name="수영장 오전권 대인" data-price="40000">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                수영장 오전권 소인
+                <small>1인 35,000원</small>
+              </div>
+              <div class="option-price">₩35,000</div>
+              <div class="option-control">
+                <select class="option-select" data-name="수영장 오전권 소인" data-price="35000">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                수영장 오후권 대인
+                <small>1인 40,000원</small>
+              </div>
+              <div class="option-price">₩40,000</div>
+              <div class="option-control">
+                <select class="option-select" data-name="수영장 오후권 대인" data-price="40000">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                수영장 오후권 소인
+                <small>1인 35,000원</small>
+              </div>
+              <div class="option-price">₩35,000</div>
+              <div class="option-control">
+                <select class="option-select" data-name="수영장 오후권 소인" data-price="35000">
+                  <option value="0">0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 무료 시설 -->
+          <div class="option-group">
+            <div class="option-title">
+              <h3>무료 이용 시설</h3>
+              <p>가격은 추가되지 않지만 이용 여부를 표시할 수 있습니다.</p>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                피트니스 센터
+                <small>무료 이용 가능 / 남녀 운동복 무료 대여</small>
+              </div>
+              <div class="option-price">무료</div>
+              <div class="option-control">
+                <select class="option-select" data-name="피트니스 센터" data-price="0">
+                  <option value="0">선택 안 함</option>
+                  <option value="1">선택</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-name">
+                주차장
+                <small>무료 이용 가능</small>
+              </div>
+              <div class="option-price">무료</div>
+              <div class="option-control">
+                <select class="option-select" data-name="주차장" data-price="0">
+                  <option value="0">선택 안 함</option>
+                  <option value="1">선택</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 우측 요약 -->
+      <aside class="summary-card">
+        <h2>예약 요약</h2>
+
+        <div class="summary-hotel">
+          <strong>힐튼 경주</strong>
+          <p>패밀리 스위트 1개</p>
+          <p>2026.12.12 - 2026.12.13 / 1박</p>
+        </div>
+
+        <div class="summary-line">
+          <span>객실 요금</span>
+          <strong id="base-room-price">₩329,000</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>추가 옵션 금액</span>
+          <strong id="options-total-price">₩0</strong>
+        </div>
+
+        <div class="summary-subitems" id="selected-options-list">
+          <p>
+            <span>선택한 옵션 없음</span>
+            <span>₩0</span>
+          </p>
+        </div>
+
+        <div class="summary-total">
+          <p>
+            <span>총 결제 금액</span>
+            <strong id="final-total-price">₩329,000</strong>
+          </p>
+        </div>
+
+        <p class="summary-note">
+          ※ 발표용 UI 화면입니다. 실제 결제는 진행되지 않습니다.
+        </p>
+
+        <button class="summary-button" id="booking-complete-btn">예약하기</button>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const BASE_ROOM_PRICE = 329000;
+    const optionSelects = document.querySelectorAll(".option-select");
+    const optionsTotalPrice = document.getElementById("options-total-price");
+    const finalTotalPrice = document.getElementById("final-total-price");
+    const selectedOptionsList = document.getElementById("selected-options-list");
+    const bookingCompleteBtn = document.getElementById("booking-complete-btn");
+
+    function formatPrice(value) {
+      return "₩" + value.toLocaleString("ko-KR");
+    }
+
+    function updateSummary() {
+      let optionsTotal = 0;
+      let selectedHtml = "";
+      let hasSelected = false;
+
+      optionSelects.forEach(select => {
+        const quantity = Number(select.value);
+        const price = Number(select.dataset.price);
+        const name = select.dataset.name;
+        const total = quantity * price;
+
+        if (quantity > 0) {
+          hasSelected = true;
+          optionsTotal += total;
+
+          const qtyText =
+            price === 0
+              ? (quantity === 1 ? "선택" : quantity + "개")
+              : quantity + (name.includes("조식") || name.includes("사우나") || name.includes("수영장") ? "명" : "개");
+
+          selectedHtml += `
+            <p>
+              <span>${name} (${qtyText})</span>
+              <span>${price === 0 ? "무료" : formatPrice(total)}</span>
+            </p>
+          `;
+        }
+      });
+
+      if (!hasSelected) {
+        selectedHtml = `
+          <p>
+            <span>선택한 옵션 없음</span>
+            <span>₩0</span>
+          </p>
+        `;
+      }
+
+      const finalTotal = BASE_ROOM_PRICE + optionsTotal;
+
+      optionsTotalPrice.textContent = formatPrice(optionsTotal);
+      finalTotalPrice.textContent = formatPrice(finalTotal);
+      selectedOptionsList.innerHTML = selectedHtml;
+    }
+
+    optionSelects.forEach(select => {
+      select.addEventListener("change", updateSummary);
+    });
+
+    bookingCompleteBtn.addEventListener("click", () => {
+      window.location.href = "/reservation.html";
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
