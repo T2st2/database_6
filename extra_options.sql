@@ -1,22 +1,3 @@
--- =====================================================================
---  호텔 예약 및 객실 관리 시스템 (6조)
---  담당 테이블 : 추가옵션 · 예약추가옵션 · 부대시설 · 부대시설이용
---  기준 문서   : 테이블 정의서 11 / 12 / 14 / 15 page
---  DBMS        : MySQL 8.0 이상 (CHECK 제약조건은 8.0.16부터 적용)
--- ---------------------------------------------------------------------
---  [한글명 → 영문명]
---  추가옵션      extra_option              (option은 MySQL 예약어라 사용하지 않음)
---  예약추가옵션  reservation_extra_option
---  부대시설      facility
---  부대시설이용  facility_usage
---
---  [참조하는 다른 팀원의 테이블 / 컬럼 영문명]  ← 팀 전체 스크립트와 반드시 맞출 것
---  호텔(호텔번호) → hotel(hotel_id)
---  예약(예약번호) → reservation(reservation_id)
---
---  실행 순서 : hotel, reservation 테이블이 먼저 만들어진 뒤에 실행
--- =====================================================================
-
 SET NAMES utf8mb4;
 
 -- 다시 실행할 때를 위해 자식 테이블부터 삭제
@@ -25,11 +6,7 @@ DROP TABLE IF EXISTS facility;
 DROP TABLE IF EXISTS reservation_extra_option;
 DROP TABLE IF EXISTS extra_option;
 
-
--- ---------------------------------------------------------------------
 -- 11. 추가옵션 (extra_option)
---     호텔에서 제공하는 추가옵션의 종류와 가격을 관리하는 테이블
--- ---------------------------------------------------------------------
 CREATE TABLE extra_option (
     option_id      INT            NOT NULL AUTO_INCREMENT  COMMENT '옵션번호 : 추가옵션 일련번호',
     hotel_id       INT            NOT NULL                 COMMENT '호텔번호 : 옵션을 제공하는 호텔 번호',
@@ -45,10 +22,7 @@ CREATE TABLE extra_option (
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '추가옵션';
 
 
--- ---------------------------------------------------------------------
 -- 12. 예약추가옵션 (reservation_extra_option)
---     예약할 때 선택한 추가 옵션을 관리하는 테이블
--- ---------------------------------------------------------------------
 CREATE TABLE reservation_extra_option (
     reservation_option_id  INT            NOT NULL AUTO_INCREMENT  COMMENT '예약옵션번호 : 예약옵션 일련번호',
     reservation_id         INT            NOT NULL                 COMMENT '예약번호 : 예약 일련번호',
@@ -62,15 +36,15 @@ CREATE TABLE reservation_extra_option (
                                              REFERENCES reservation (reservation_id),
     CONSTRAINT fk_res_option_extra_option    FOREIGN KEY (option_id)
                                              REFERENCES extra_option (option_id),
+    CONSTRAINT ck_res_option_quantity    CHECK (quantity >= 1),
+    CONSTRAINT ck_res_option_unit_price  CHECK (unit_price >= 0),
+    CONSTRAINT ck_res_option_amount      CHECK (option_amount >= 0),
     INDEX idx_res_option_reservation (reservation_id),
     INDEX idx_res_option_option      (option_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '예약추가옵션';
 
 
--- ---------------------------------------------------------------------
 -- 14. 부대시설 (facility)
---     호텔에서 제공하는 부대시설 및 이용요금·운영시간을 관리하는 테이블
--- ---------------------------------------------------------------------
 CREATE TABLE facility (
     facility_id      INT            NOT NULL AUTO_INCREMENT  COMMENT '시설번호 : 부대시설 일련번호',
     hotel_id         INT            NOT NULL                 COMMENT '호텔번호 : 시설이 속한 호텔 일련번호',
@@ -86,10 +60,7 @@ CREATE TABLE facility (
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '부대시설';
 
 
--- ---------------------------------------------------------------------
 -- 15. 부대시설이용 (facility_usage)
---     예약별 부대시설 이용 내역과 이용금액을 관리하는 테이블
--- ---------------------------------------------------------------------
 CREATE TABLE facility_usage (
     usage_id          INT            NOT NULL AUTO_INCREMENT  COMMENT '이용번호 : 부대시설 이용내역 일련번호',
     reservation_id    INT            NOT NULL                 COMMENT '예약번호 : 이용한 회원의 예약번호',
