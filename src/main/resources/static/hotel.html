@@ -4,204 +4,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>힐튼 경주 | StayGrid</title>
+  <title>호텔 상세 | StayGrid</title>
   <link rel="stylesheet" href="/css/style.css">
-  <style>
-    .detail-container { max-width: 1250px; margin: 40px auto; padding: 0 25px 80px; }
-    .detail-back { font-size: 14px; color: #777; }
-    .detail-heading { display: flex; justify-content: space-between; align-items: end; margin: 22px 0; }
-    .detail-heading h1 { font-size: 30px; margin-bottom: 10px; }
-    .detail-heading p { color: #777; font-size: 14px; }
-    .detail-gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; height: 310px; }
-    .detail-gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
-    .detail-section { margin-top: 45px; }
-    .detail-section h2 { font-size: 23px; margin-bottom: 20px; }
-    .stay-info { display: flex; gap: 30px; background: #f7f7f7; padding: 20px; border-radius: 10px; margin-top: 25px; }
-    .room-card { display: flex; gap: 25px; padding: 23px; margin-bottom: 17px; border: 1px solid #ddd; border-radius: 12px; }
-    .room-card > img { width: 250px; height: 175px; object-fit: cover; border-radius: 9px; }
-    .room-content { flex: 1; }
-    .room-content h3 { font-size: 20px; margin-bottom: 13px; }
-    .room-content p { font-size: 14px; color: #666; margin: 8px 0; }
-    .room-actions { display: flex; flex-direction: column; align-items: end; justify-content: end; gap: 12px; }
-    .room-price { font-size: 22px; font-weight: bold; }
-    .room-actions select { padding: 10px 20px; border: 1px solid #ccc; border-radius: 8px; }
-    .booking-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 20px 35px; background: white; border: 1px solid #ddd; box-shadow: 0 -5px 20px #00000010; border-radius: 12px; margin-top: 30px; }
-    .booking-total { font-size: 15px; }
-    .booking-total strong { display: block; font-size: 25px; margin-top: 5px; }
-    .reserve-button { background: #333; color: white; border: 0; border-radius: 8px; padding: 15px 55px; font-size: 16px; cursor: pointer; }
-    @media (max-width: 800px) {
-      .detail-gallery { grid-template-columns: 1fr 1fr; height: auto; }
-      .detail-gallery img { height: 160px; }
-      .detail-gallery img:first-child { grid-column: span 2; }
-      .room-card { flex-direction: column; }
-      .room-card > img { width: 100%; }
-      .room-actions { align-items: start; }
-    }
-  </style>
+  <link rel="stylesheet" href="/css/search.css">
+  <link rel="stylesheet" href="/css/hotel.css">
 </head>
 <body>
-  <header class="header">
-    <a href="/index.html" class="logo">▦ StayGrid</a>
-    <nav>
-      <a href="/search.html">호텔찾기</a>
-      <a href="/reservation.html">예약조회</a>
-      <a href="#">고객센터</a>
-    </nav>
-    <div class="header-buttons">
-      <button class="btn-outline">로그인</button>
-      <button class="btn-dark">회원가입</button>
-    </div>
-  </header>
+    <header class="search-header">
+        <a href="index.html" class="logo">▦ StayGrid</a>
 
-  <main class="detail-container">
-    <a href="/index.html" class="detail-back">← 호텔 목록으로</a>
-
-    <div class="detail-heading">
-      <div>
-        <h1>힐튼 경주</h1>
-        <p>경상북도 경주시 보문로 484-7</p>
-      </div>
-      <span>★ 4.8 · 호텔 상세 정보</span>
-    </div>
-
-    <div class="detail-gallery">
-      <img src="/images/hotel1.jpg" alt="호텔 전경">
-      <img src="/images/room1.jpg" alt="호텔 객실">
-      <img src="/images/room2.jpg" alt="호텔 객실">
-    </div>
-
-    <div class="stay-info">
-      <div>체크인: 2026.12.12</div>
-      <div>체크아웃: 2026.12.13</div>
-      <div>1박</div>
-    </div>
-
-    <section class="detail-section">
-      <h2>객실 선택</h2>
-
-      <div class="room-card">
-        <img src="/images/room1.jpg" alt="디럭스 더블 객실">
-        <div class="room-content">
-          <h3>디럭스 더블</h3>
-          <p>침대 구성: 더블베드 1개</p>
-          <p>면적: 32㎡</p>
-          <p>기준 인원: 2명 / 최대 인원: 2명</p>
-          <p>예약 가능 객실: 4개</p>
+        <nav>
+            <a href="index.html">홈</a>
+            <a href="search.html">호텔 검색</a>
+            <a href="reservation.html">예약 내역</a>
+        </nav>
+    </header>
+    <main class="search-container">
+        <a id="back" href="/search.html">← 검색 결과로</a>
+        <h1>호텔 상세</h1>
+        <p id="hotelLocation"></p>
+        <img id="cover" alt="호텔 전경">
+        <form class="search-form" id="stayForm" action="/hotel.html" method="get">
+            <input type="hidden" name="hotelId">
+            <label class="form-group">체크인<input type="date" name="checkIn" required></label>
+            <label class="form-group">체크아웃<input type="date" name="checkOut" required></label>
+            <label class="form-group">객실당 인원<input type="number" name="guests" min="1" required></label>
+            <label class="form-group">객실 수<input type="number" name="roomCount" min="1" required></label>
+            <button class="search-button" type="submit">객실 조회</button>
+        </form>
+        <p id="stay" role="status"></p>
+        <h2>객실 선택</h2>
+        <div role="status" id="searchMessage">객실을 조회하고 있습니다.</div>
+        <div id="rooms" class="room-list"></div>
+        <div class="booking-bar">
+            <strong id="selection" aria-live="polite">객실을 선택해 주세요.</strong>
+            <button class="search-button" disabled id="reserve">예약하기 →</button>
         </div>
-        <div class="room-actions">
-          <span class="room-price">₩219,000</span>
-          <small>1박 / 객실 1개</small>
-          <select class="room-quantity" data-price="219000" data-name="디럭스 더블">
-            <option value="0">0개</option>
-            <option value="1">1개</option>
-            <option value="2">2개</option>
-            <option value="3">3개</option>
-            <option value="4">4개</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="room-card">
-        <img src="/images/room2.jpg" alt="프리미엄 트윈 객실">
-        <div class="room-content">
-          <h3>디럭스 트윈</h3>
-          <p>침대 구성: 싱글베드 2개</p>
-          <p>면적: 32㎡</p>
-          <p>기준 인원: 2명 / 최대 인원: 2명</p>
-          <p>예약 가능 객실: 3개</p>
-        </div>
-        <div class="room-actions">
-          <span class="room-price">₩189,000</span>
-          <small>1박 / 객실 1개</small>
-          <select class="room-quantity" data-price="189000" data-name="디럭스 트윈">
-            <option value="0">0개</option>
-            <option value="1">1개</option>
-            <option value="2">2개</option>
-            <option value="3">3개</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="room-card">
-        <img src="/images/room3.jpg" alt="패밀리 스위트 객실">
-        <div class="room-content">
-          <h3>패밀리 스위트</h3>
-          <p>침대 구성: 더블베드 2개</p>
-          <p>면적: 52㎡</p>
-          <p>기준 인원: 4명 / 최대 인원: 4명</p>
-          <p>예약 가능 객실: 2개</p>
-        </div>
-        <div class="room-actions">
-          <span class="room-price">₩329,000</span>
-          <small>1박 / 객실 1개</small>
-          <select class="room-quantity" data-price="329000" data-name="패밀리 스위트">
-            <option value="0">0개</option>
-            <option value="1">1개</option>
-            <option value="2">2개</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <div class="booking-bar">
-      <div class="booking-total">
-        선택한 객실 <span id="selected-count">0</span>개
-        <strong id="total-price">₩0</strong>
-      </div>
-      <button class="reserve-button" id="reserve-button">예약하기 →</button>
-    </div>
-  </main>
-
-  <script>
-    const roomSelects = document.querySelectorAll(".room-quantity");
-    const selectedCount = document.getElementById("selected-count");
-    const totalPrice = document.getElementById("total-price");
-
-    function updateBooking() {
-      let count = 0;
-      let total = 0;
-
-      roomSelects.forEach(select => {
-        const quantity = Number(select.value);
-        const price = Number(select.dataset.price);
-
-        count += quantity;
-        total += quantity * price;
-      });
-
-      selectedCount.textContent = count;
-      totalPrice.textContent = "₩" + total.toLocaleString("ko-KR");
-    }
-
-    roomSelects.forEach(select => {
-      select.addEventListener("change", updateBooking);
-    });
-
-    document.getElementById("reserve-button").addEventListener("click", () => {
-      const rooms = [];
-
-      roomSelects.forEach(select => {
-        const quantity = Number(select.value);
-        if (quantity > 0) {
-          rooms.push({
-            name: select.dataset.name,
-            quantity: quantity,
-            price: Number(select.dataset.price)
-          });
-        }
-      });
-
-      if (rooms.length === 0) {
-        alert("예약할 객실을 1개 이상 선택해주세요.");
-        return;
-      }
-
-      sessionStorage.setItem("selectedRooms", JSON.stringify(rooms));
-      window.location.href = "/booking.html";
-    });
-
-    updateBooking();
-  </script>
-
+    </main>
+    <script type="module" src="/js/hotel.js"></script>
 </body>
 </html>

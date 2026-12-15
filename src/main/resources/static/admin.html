@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>객실 관리 | StayGrid</title>
+    <link rel="stylesheet" href="/css/room-tools.css">
+</head>
+<body>
+<header><a href="/">▦ StayGrid</a><a href="/search.html">객실 검색</a></header>
+<main id="room-admin">
+    <h1><span id="managedHotel"></span> 객실 관리</h1>
+    <p role="status" id="notice"></p>
+    <section>
+        <h2>객실타입 관리</h2>
+        <div class="row">
+            <label>객실타입<select id="types"></select></label>
+            <button type="button" class="secondary" id="newType">＋ 새 타입</button>
+        </div>
+        <form id="typeEdit">
+            <div class="grid">
+                <label>객실타입명<input required name="typeName" maxlength="100"></label>
+                <label>면적 (㎡)<input required name="area" type="number" min="0.1" max="9999.9" step="0.1"></label>
+                <label>침대 구성<input required name="bedType" maxlength="100"></label>
+                <label>기준인원<input required name="baseCapacity" type="number" min="1"></label>
+                <label>최대인원<input required name="maxCapacity" type="number" min="1"></label>
+                <label>1박 가격 (원)<input required name="basePrice" type="number" min="0" max="9999999999"></label>
+                <label class="wide">객실 설명<textarea required name="description" maxlength="500"></textarea></label>
+            </div>
+            <button>타입 등록</button>
+            <button class="danger" type="button" id="deleteType">타입 삭제</button>
+        </form>
+    </section>
+    <section id="inventory" hidden>
+        <h2>호실 관리</h2>
+        <form class="row" id="roomEdit">
+            <label>등록된 호실<select id="rooms"></select></label>
+            <label>호실<input name="roomNumber" maxlength="20" required></label>
+            <button>호실 등록</button>
+            <button type="button" id="deleteRoom" class="danger">호실 삭제</button>
+        </form>
+    </section>
+    <section id="calendar" hidden>
+        <h2>객실날짜</h2>
+        <form class="row" id="period">
+            <label>조회 시작일<input type="date" required name="from"></label>
+            <label>종료일 (미포함)<input type="date" required name="until"></label>
+            <button>조회</button>
+        </form>
+        <p id="summary"></p>
+        <div id="dates"></div>
+    </section>
+</main>
+<script type="module" src="/js/admin-room.js"></script>
+</body>
+</html>

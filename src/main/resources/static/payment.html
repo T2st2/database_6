@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>예약 결제 | StayGrid</title>
+    <link rel="stylesheet" href="/css/room-tools.css">
+</head>
+<body>
+<header><a href="/">▦ StayGrid</a><a href="/reservation.html">예약 조회</a></header>
+<main class="payment">
+    <h1>예약 결제</h1>
+    <section>
+        <form id="lookup" class="row">
+            <label>예약번호<input name="id" type="number" min="1" max="2147483647" required></label>
+            <button>결제 내역 조회</button>
+        </form>
+        <p id="history"></p>
+    </section>
+    <section>
+        <h2>결제 예정 금액</h2>
+        <strong id="amount">예약번호를 조회해 주세요.</strong>
+        <form id="pay">
+            <fieldset>
+                <legend>결제수단</legend>
+                <label><input type="radio" name="method" value="카드" checked> 카드</label>
+                <label><input type="radio" name="method" value="간편결제"> 간편결제</label>
+                <label><input type="radio" name="method" value="계좌이체"> 계좌이체</label>
+            </fieldset>
+            <p>가상 결제로 실제 금액은 청구되지 않습니다.</p>
+            <button disabled>결제하기</button>
+        </form>
+        <p role="status" id="message"></p>
+    </section>
+</main>
+<script type="module" src="/js/payment.js"></script>
+</body>
+</html>
