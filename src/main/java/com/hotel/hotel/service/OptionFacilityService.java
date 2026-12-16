@@ -26,13 +26,19 @@ public class OptionFacilityService {
     private static final BigDecimal MAX_PRICE = new BigDecimal("9999999999"); // DECIMAL(10,0)
     private static final int MAX_QUANTITY = 99;
 
+    // 테이블 정의서 코드값 (예약 status, 결제 status는 CHAR(1))
+    // 예약 : P 예약대기, R 예약확정, I 이용중, F 이용완료, C 예약취소
+    // 결제 : P 결제대기, S 결제완료, F 결제실패, R 환불완료
+    private static final String PAYMENT_DONE = "S";
+    private static final String PAYMENT_REFUNDED = "R";
+
     private final JdbcTemplate jdbc;
     private final String completedStatus;
     private final String cancelledStatus;
 
     public OptionFacilityService(JdbcTemplate jdbc,
-                                 @Value("${staygrid.reservation.completed-status:이용완료}") String completedStatus,
-                                 @Value("${staygrid.reservation.cancelled-status:취소}") String cancelledStatus) {
+                                 @Value("${staygrid.reservation.completed-status:F}") String completedStatus,
+                                 @Value("${staygrid.reservation.cancelled-status:C}") String cancelledStatus) {
         this.jdbc = jdbc;
         this.completedStatus = completedStatus;
         this.cancelledStatus = cancelledStatus;
@@ -316,7 +322,7 @@ public class OptionFacilityService {
         }
     }
 
-    /** 본인 예약인지, 취소·이용완료·결제완료 전인지 확인한다. 결제 후에는 금액이 바뀌면 안 되기 때문이다. */
+    /** 본인 예약인지, 예약취소(C)·이용완료(F)·결제완료(S)·환불완료(R) 전인지 확인한다. 결제 후에는 금액이 바뀌면 안 되기 때문이다. */
     private void lockEditableReservation(int memberId, int reservationId) {
         List<String> statuses = jdbc.queryForList("""
             SELECT status FROM reservation WHERE reservation_id = ? AND member_id = ? FOR UPDATE
@@ -329,8 +335,8 @@ public class OptionFacilityService {
             throw error(HttpStatus.CONFLICT, "취소되었거나 이용이 끝난 예약은 옵션·부대시설을 바꿀 수 없습니다.");
         }
         Integer paid = jdbc.queryForObject("""
-            SELECT COUNT(*) FROM payment WHERE reservation_id = ? AND status IN ('결제완료', '환불완료')
-            """, Integer.class, reservationId);
+            SELECT COUNT(*) FROM payment WHERE reservation_id = ? AND status IN (?, ?)
+            """, Integer.class, reservationId, PAYMENT_DONE, PAYMENT_REFUNDED);
         if (paid != null && paid > 0) {
             throw error(HttpStatus.CONFLICT, "결제가 끝난 예약은 옵션·부대시설을 바꿀 수 없습니다.");
         }
