@@ -4,7 +4,7 @@
 
 - 프로젝트 루트에서 DB_PASSWORD를 환경변수로 제공하고 Maven Wrapper로 실행한다. 비밀번호를 설정 파일이나 커밋에 넣지 않는다.
 - 로컬 MySQL의 staygrid_test 전용이다. 기존 서버가 있으면 재시작해야 수정한 Java 클래스가 반영된다.
-- PowerShell에서 아래 명령은 통합 테스트까지 실행한다. 동시성 테스트는 테스트 DB에 같은 호텔의 객실타입과 예약객실 ID 2개가 있는 상태를 전제로 한다. 임의 이름의 호실을 등록하고 정리하므로 자동 증가 번호에 공백이 생길 수 있다. 시작 스케줄러는 기존 점유를 유지하면서 오늘부터 1년간 빠진 날짜를 채운다.
+- 아래 명령은 격리된 localhost:3306 전용이다. 다른 포트에서는 README의 테스트 명령을 사용한다. PowerShell에서 아래 명령은 통합 테스트까지 실행한다. 동시성 테스트는 테스트 DB에 같은 호텔의 객실타입과 예약객실 ID 2개가 있는 상태를 전제로 한다. 임의 이름의 호실을 등록하고 정리하므로 자동 증가 번호에 공백이 생길 수 있다. 시작 스케줄러는 기존 점유를 유지하면서 오늘부터 1년간 빠진 날짜를 채운다.
 
 ```powershell
 $env:STAYGRID_DB_TEST = 'true'
@@ -24,13 +24,13 @@ $env:STAYGRID_DB_TEST = 'true'
 1. booking.html에서 URLSearchParams로 hotelId, roomTypeId, checkIn, checkOut, guests, roomCount를 읽는다. sessionStorage의 selectedRooms는 이 필드들과 name, quantity, price(1박), totalRoomPrice(수량 포함)를 가진 객체의 배열이다. 검색 화면에서 여러 타입을 선택하면 URL의 roomCount는 전체 수량이고 roomTypeId는 타입마다 반복된다. URLSearchParams.getAll("roomTypeId")로 읽는다. selectedRooms 배열의 각 항목은 해당 타입의 roomCount와 quantity가 같고, totalRoomPrice는 해당 타입의 수량을 포함한 전 기간 소계다. 합계는 소계를 더한다. 기존 정적 예시를 이 값으로 표시하는 작업은 예약 담당자 영역이다.
 2. 예약 서비스의 public 메서드에 Spring @Transactional을 적용한다. 동일한 DataSource에서 타입, 호텔, 수용인원, 가용 수량을 다시 확인하고 서버의 요금과 옵션으로 총액을 계산한다. URL과 저장소의 금액은 표시용이다.
 3. 예약과 예약객실을 생성한 뒤 각 실제 roomId를 고유한 reservationRoomId에 매핑해 RoomService.occupyRooms(map, checkIn, checkOut)을 호출한다. 예약 서비스에서 map 크기가 요청 수량과 일치하는지 확인한다. 중복 점유나 일부 날짜 누락 시 예외를 삼키지 않아야 예약 전체가 롤백된다. 사전 가용성 조회만으로는 예약이 확정되지 않는다.
-4. 취소 시 같은 트랜잭션에서 예약 행을 먼저 잠그고 소유권과 상태를 검증한다. 결제완료 건은 PaymentService.refundPayment(reservationId)를 호출하고 각 예약객실에 RoomService.releaseRoomDates(reservationRoomId)를 호출한다. 마지막으로 예약 담당자가 취소 상태를 저장한다. 예약객실 이력은 유지한다. 현재 reservation_room에는 PK만 있어 해제 후 과거 이력은 식별할 수 없다. 통합 시 room_id가 존재하면 삭제 검사에 자동 포함한다. 다른 키 구조라면 RoomRepository.existsRoomReservation을 합의한 경로로 교체한다.
+4. 취소 시 같은 트랜잭션에서 예약 행을 먼저 잠그고 소유권과 상태를 검증한다. 결제완료 건은 PaymentService.refundPayment(reservationId)를 호출하고 각 예약객실에 RoomService.releaseRoomDates(reservationRoomId)를 호출한다. 마지막으로 예약 담당자가 취소 상태를 저장한다. 예약객실 이력은 유지한다. 통합본의 reservation_room.room_id는 room.room_id를 참조한다.
 5. 결제 진입 주소는 /payment.html?reservationId=예약번호 이다. 예약 상태 변경은 이 프로젝트의 객실·결제 코드가 수행하지 않는다.
 
 ## 결제와 접근 제어
 
 - GET /api/payments/{reservationId}는 기존 내역, GET /api/payments/{reservationId}/amount는 예정 금액을 반환한다. POST /api/payments는 reservationId, paymentAmount, paymentMethod(카드, 간편결제, 계좌이체)를 받는다.
-- 현재 reservation에는 PK만 있다. ReservationAmountReader는 연동 후보인 reservation.total_amount가 없으면 503으로 결제를 차단한다. 이 이름은 확정된 ERD가 아니다. 3번 담당자와 실제 컬럼명 및 결제 가능 상태를 확정한 후 이 조회부에 상태 검사를 추가해야 한다. 결제 시 SELECT FOR UPDATE로 읽은 총액과 다르면 409를 응답한다.
+- 통합본의 reservation.total_amount가 결제 예정 금액이다. 예약 서비스와 결제 가능 상태를 합의한 후 상태 검사를 추가해야 한다. 결제 시 SELECT FOR UPDATE로 읽은 총액과 다르면 409를 응답한다.
 - 결제 상태를 예약 상태와 함께 저장하려면 예약 담당 서비스가 동일 트랜잭션 안에서 processPayment를 호출하고 반환 상태가 결제완료일 때만 예약을 확정하도록 진입점을 통합한다. 직접 POST 경로에서도 이 절차가 생략되지 않도록 연결한다.
 - 가상 승인기는 기본 성공이다. 승인 거절은 결제실패로 저장하고 재조회 후 재시도한다. 실패 응답의 status도 확인한다. DB 예외는 트랜잭션을 롤백한다. 처리 결과가 불분명하면 내역부터 재조회한다. 완료·환불 건은 다시 결제할 수 없다. 환불은 내부 서비스 전용이다.
 - 1번 담당자의 인증 연결 전에는 외부에 공개하지 않는다. 전체 결제 목록은 관리자만, 개별 결제는 예약 소유자만 접근하도록 제한한다. 객실 변경과 호실·날짜 조회는 관리자 담당 호텔 범위로 제한한다. 타입 ID는 RoomService.getRoomTypeById, 호실 ID는 getRoomById 이후 타입 조회로 소속 호텔을 구한다. 요청 본문의 호텔 번호를 권한 근거로 사용하지 않는다.

@@ -2,16 +2,7 @@
 
 ## MySQL 테이블 생성 순서
 
-각 SQL이 `USE staygrid_test`를 실행한다. 기존 DB와 분리한 새 MySQL 인스턴스에서 `CREATE DATABASE staygrid_test CHARACTER SET utf8mb4;`를 실행한 뒤 아래 순서로 적용한다. 클라이언트에서 다른 스키마를 선택해도 SQL이 대상 스키마를 다시 지정하므로 접속 포트와 `SELECT @@datadir, @@port;` 결과를 먼저 확인한다.
-
-1. `database/01_member_hotel_admin_notice.sql`
-2. 예약 담당 브랜치의 `reservation.sql`
-3. `database/02_room_payment.sql` 및 옵션·부대시설 담당 SQL
-4. `database/04_review.sql`은 예약 테이블 생성 이후 실행 가능
-
-객실날짜 스케줄러는 서버 시작 시 실행된다. `room_date`가 `reservation_room`을 참조하므로 예약 SQL의 두 테이블을 모두 만든 뒤 객실 SQL을 실행한다. 옵션·부대시설 SQL 없이도 이 문서의 API를 실행할 수 있다.
-
-기존 스키마에 같은 이름의 테이블이 있으면 먼저 `SHOW CREATE TABLE`로 확인하고 팀에서 마이그레이션을 합의한다. 예약 브랜치의 현재 SQL은 `reservation.member_id`와 `reservation.hotel_id`를 컬럼으로 선언한다. 최종 통합 시 각각 `member(member_id)`, `hotel(hotel_id)`를 참조하는 FK를 예약 담당 SQL에 연결한다.
+[통합 실행 안내](README.md)에 따라 별도 MySQL에서 `database/init.sql`을 한 번 실행한다. 예약은 회원·호텔을 참조하며, 예약객실의 객실 외래키는 객실 테이블을 만든 뒤 추가된다. 객실날짜 스케줄러가 서버 시작 시 실행되므로 테이블 생성을 먼저 마친다. 기존 스키마는 `SHOW CREATE TABLE`로 확인한 후 별도로 마이그레이션한다.
 
 ## API
 

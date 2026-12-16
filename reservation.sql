@@ -13,6 +13,9 @@ CREATE TABLE reservation (
     refund_amount DECIMAL(12,0) NULL,
     cancel_reason VARCHAR(200) NULL,
 
+    CONSTRAINT fk_reservation_member FOREIGN KEY (member_id) REFERENCES member(member_id),
+    CONSTRAINT fk_reservation_hotel FOREIGN KEY (hotel_id) REFERENCES hotel(hotel_id),
+
     CONSTRAINT chk_reservation_dates
         CHECK (check_out_date > check_in_date),
 

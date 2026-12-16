@@ -1,10 +1,5 @@
+USE staygrid_test;
 SET NAMES utf8mb4;
-
--- 다시 실행할 때를 위해 자식 테이블부터 삭제
-DROP TABLE IF EXISTS facility_usage;
-DROP TABLE IF EXISTS facility;
-DROP TABLE IF EXISTS reservation_extra_option;
-DROP TABLE IF EXISTS extra_option;
 
 -- 11. 추가옵션 (extra_option)
 CREATE TABLE extra_option (
