@@ -22,7 +22,7 @@ public class HotelInfoController {
     private final String completedStatus;
 
     public HotelInfoController(JdbcTemplate jdbc,
-                               @Value("${staygrid.reservation.completed-status:이용완료}") String completedStatus) {
+                               @Value("${staygrid.reservation.completed-status:F}") String completedStatus) {
         this.jdbc = jdbc;
         this.completedStatus = completedStatus;
     }

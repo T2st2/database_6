@@ -8,13 +8,15 @@ CREATE TABLE reservation (
     check_in_date DATE NOT NULL,
     check_out_date DATE NOT NULL,
     total_amount DECIMAL(12,0) NOT NULL,
-    status VARCHAR(20) NOT NULL,
+    status CHAR(1) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     cancel_date DATETIME NULL,
     refund_amount DECIMAL(12,0) NULL,
     cancel_reason VARCHAR(200) NULL,
 
     CONSTRAINT fk_reservation_member FOREIGN KEY (member_id) REFERENCES member(member_id),
     CONSTRAINT fk_reservation_hotel FOREIGN KEY (hotel_id) REFERENCES hotel(hotel_id),
+
+    CONSTRAINT chk_reservation_status CHECK (status IN ('P', 'R', 'I', 'F', 'C')),
 
     CONSTRAINT chk_reservation_dates
         CHECK (check_out_date > check_in_date),

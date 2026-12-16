@@ -28,6 +28,16 @@
    .\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--server.address=127.0.0.1"
    ```
 
+## 최종 테이블 정의서 적용 안내
+
+예약 상태, 결제 상태, 결제 수단은 대문자 한 글자로 저장한다. 기존 한글 값이 있는 DB에는 초기화 SQL을 다시 실행하지 않는다. 백업 후 별도 복사본에서 값 변환과 컬럼 변경을 검증한 뒤 새 버전을 연결한다.
+
+| 항목 | 허용 코드 |
+| --- | --- |
+| reservation.status | P 대기 · R 확정 · I 이용중 · F 이용완료 · C 취소 |
+| payment.status | P 대기 · S 결제완료 · F 결제실패 · R 환불완료 |
+| payment.payment_method | C 카드 · E 간편결제 · T 계좌이체 |
+
 ## 팀 연동 현황
 
 - [회원·호텔·관리자·공지·리뷰 API와 초기 관리자 설정](MEMBER_HOTEL_INTEGRATION.md)

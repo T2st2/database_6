@@ -30,7 +30,7 @@ public class PaymentRepository {
                 payment_date,
                 status
             )
-            VALUES (?, ?, ?, NULL, '결제대기')
+            VALUES (?, ?, ?, NULL, 'P')
             """;
 
         return jdbcTemplate.update(
@@ -80,10 +80,10 @@ public class PaymentRepository {
 
         String sql = """
             UPDATE payment
-            SET status = '결제완료',
+            SET status = 'S',
                 payment_date = NOW()
             WHERE reservation_id = ?
-              AND status = '결제대기'
+              AND status = 'P'
             """;
 
         return jdbcTemplate.update(sql, reservationId);
@@ -94,10 +94,10 @@ public class PaymentRepository {
 
         String sql = """
             UPDATE payment
-            SET status = '결제실패',
+            SET status = 'F',
                 payment_date = NULL
             WHERE reservation_id = ?
-              AND status = '결제대기'
+              AND status = 'P'
             """;
 
         return jdbcTemplate.update(sql, reservationId);
@@ -114,9 +114,9 @@ public class PaymentRepository {
             SET payment_amount = ?,
                 payment_method = ?,
                 payment_date = NULL,
-                status = '결제대기'
+                status = 'P'
             WHERE reservation_id = ?
-              AND status = '결제실패'
+              AND status = 'F'
             """;
 
         return jdbcTemplate.update(
@@ -132,9 +132,9 @@ public class PaymentRepository {
 
         String sql = """
             UPDATE payment
-            SET status = '환불완료'
+            SET status = 'R'
             WHERE reservation_id = ?
-              AND status = '결제완료'
+              AND status = 'S'
             """;
 
         return jdbcTemplate.update(sql, reservationId);

@@ -39,7 +39,7 @@ Spring Boot가 제공하는 같은 출처의 화면에서는 상대 경로로 �
 
 공지 등록 후 목록을 다시 조회해 `noticeId`를 가져온다. 수정·삭제에는 `hotelId`와 `noticeId`가 모두 필요하다.
 
-리뷰는 로그인한 회원의 이용 완료 예약으로 제한한다. 기본 예약 상태 문자열은 `이용완료`이며, 예약 담당 브랜치와 실제 상태명을 맞출 때 애플리케이션 속성 `staygrid.reservation.completed-status`로 변경할 수 있다. 예약 한 건에는 리뷰 한 건을 저장할 수 있다.
+리뷰는 로그인한 회원의 이용 완료 예약으로 제한한다. 예약 상태는 P(대기), R(확정), I(이용중), F(이용완료), C(취소) 중 하나다. 리뷰 작성에 필요한 staygrid.reservation.completed-status 기본값은 F다. 예약 한 건에는 리뷰 한 건을 저장할 수 있다.
 
 관리자와 호텔을 등록할 때는 SQL로 초기 데이터를 만든다. 빌드한 뒤 터미널에서 `java -cp target/classes com.hotel.hotel.service.AccountPasswords`를 실행하면 콘솔에서 비밀번호를 입력받아 저장용 해시를 출력한다. 해시는 `manager.password`에 저장하고 생성된 `manager_id`로 호텔을 연결한다.
 
@@ -47,6 +47,6 @@ Spring Boot가 제공하는 같은 출처의 화면에서는 상대 경로로 �
 
 Spring Boot 4.1.2와 별도 MySQL 8.0.46에서 회원 2명, 관리자 2명, 호텔 2개, 예약 3건으로 HTTP 요청 29건을 검증했다. 객실 1개에 대해 시작 시 객실날짜 365행이 생성됐다. 공지 삭제 후 타 호텔 공지 1건만 남고 리뷰는 본인의 완료 예약에만 1건 저장된 것을 SQL로 확인했다.
 
-`reservation` 브랜치의 `3e1076d`에는 README와 SQL만 있다. 검증용 예약 상태는 직접 입력한 `이용완료`와 `예약확정`이다. 예약 서비스가 실제로 완료 상태를 기록하는 시점과 문자열은 통합 시 확인한다.
+`reservation` 브랜치의 `3e1076d`에는 README와 SQL만 있다. 검증용 예약 상태는 직접 입력한 F(이용완료)와 R(예약확정)이다. 예약 서비스의 완료 처리 시점은 통합 시 확인한다.
 
 테스트용 접속 정보는 프로세스 환경변수 `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`로 지정했다. `RoomDatabaseTest`는 3306번 URL을 직접 지정하므로 별도 포트로 검증할 때 실행 대상에서 제외한다.

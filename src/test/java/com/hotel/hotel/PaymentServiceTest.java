@@ -25,7 +25,7 @@ class PaymentServiceTest {
     private PaymentRequest request() {
         var request = new PaymentRequest();
         request.setReservationId(1);
-        request.setPaymentMethod("카드");
+        request.setPaymentMethod("C");
         request.setPaymentAmount(total);
         when(amounts.read(1, true)).thenReturn(total);
         return request;
@@ -36,8 +36,19 @@ class PaymentServiceTest {
         payment.setStatus(status);
         payment.setReservationId(1);
         payment.setPaymentAmount(total);
-        payment.setPaymentMethod("카드");
+        payment.setPaymentMethod("C");
         return payment;
+    }
+
+    @Test
+    void rejectsNonCodePaymentMethods() {
+        for (String method : new String[]{"카드", "c", "X"}) {
+            var req = request();
+            req.setPaymentMethod(method);
+            assertEquals(400, assertThrows(ResponseStatusException.class,
+                () -> service.processPayment(req)).getStatusCode().value());
+        }
+        verifyNoInteractions(repo, gateway);
     }
 
     @Test
@@ -52,17 +63,17 @@ class PaymentServiceTest {
     @Test
     void declineRetryDuplicateRefund() {
         var req = request();
-        var failed = Optional.of(payment("결제실패"));
-        var paid = Optional.of(payment("결제완료"));
+        var failed = Optional.of(payment("F"));
+        var paid = Optional.of(payment("S"));
         when(repo.findByReservationId(1)).thenReturn(Optional.empty()).thenReturn(failed)
-            .thenReturn(failed).thenReturn(paid).thenReturn(paid).thenReturn(Optional.of(payment("환불완료")));
-        when(gateway.approve(total, "카드")).thenReturn(false, true);
+            .thenReturn(failed).thenReturn(paid).thenReturn(paid).thenReturn(Optional.of(payment("R")));
+        when(gateway.approve(total, "C")).thenReturn(false, true);
         when(repo.failPayment(1)).thenReturn(1);
-        when(repo.retryPayment(1, total, "카드")).thenReturn(1);
+        when(repo.retryPayment(1, total, "C")).thenReturn(1);
         when(repo.completePayment(1)).thenReturn(1);
         when(repo.refundPayment(1)).thenReturn(1, 0);
-        assertEquals("결제실패", service.processPayment(req).getStatus());
-        assertEquals("결제완료", service.processPayment(req).getStatus());
+        assertEquals("F", service.processPayment(req).getStatus());
+        assertEquals("S", service.processPayment(req).getStatus());
         assertThrows(ResponseStatusException.class, () -> service.processPayment(req));
         service.refundPayment(1);
         assertThrows(ResponseStatusException.class, () -> service.refundPayment(1));

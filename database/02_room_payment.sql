@@ -57,13 +57,16 @@ CREATE TABLE room_date (
 CREATE TABLE payment (
     reservation_id INT PRIMARY KEY,
     payment_amount DECIMAL(12,0) NOT NULL,
-    payment_method VARCHAR(30) NOT NULL,
+    payment_method CHAR(1) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     payment_date DATETIME NULL,
-    status VARCHAR(20) NOT NULL,
+    status CHAR(1) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
 
     CONSTRAINT fk_payment_reservation
         FOREIGN KEY (reservation_id)
         REFERENCES reservation(reservation_id),
+
+    CONSTRAINT chk_payment_method CHECK (payment_method IN ('C', 'E', 'T')),
+    CONSTRAINT chk_payment_status CHECK (status IN ('P', 'S', 'F', 'R')),
 
     CONSTRAINT chk_payment_amount
         CHECK (payment_amount >= 0)

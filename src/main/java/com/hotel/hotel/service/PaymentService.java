@@ -66,7 +66,7 @@ public class PaymentService {
             Payment payment = existingPayment.get();
 
             // 이미 결제된 예약
-            if ("결제완료".equals(payment.getStatus())) {
+            if ("S".equals(payment.getStatus())) {
                 throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "이미 결제가 완료된 예약입니다."
@@ -74,7 +74,7 @@ public class PaymentService {
             }
 
             // 환불된 예약
-            if ("환불완료".equals(payment.getStatus())) {
+            if ("R".equals(payment.getStatus())) {
                 throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "이미 환불된 예약입니다."
@@ -82,7 +82,7 @@ public class PaymentService {
             }
 
             // 실패한 결제 재시도
-            if ("결제실패".equals(payment.getStatus())) {
+            if ("F".equals(payment.getStatus())) {
 
                 int updated = paymentRepository.retryPayment(
                     reservationId,
@@ -97,7 +97,7 @@ public class PaymentService {
                     );
                 }
 
-            } else if ("결제대기".equals(payment.getStatus())) {
+            } else if ("P".equals(payment.getStatus())) {
 
                 if (payment.getPaymentAmount().compareTo(
                         request.getPaymentAmount()) != 0
@@ -242,7 +242,7 @@ public class PaymentService {
             );
         }
 
-        if (!List.of("카드", "간편결제", "계좌이체")
+        if (!List.of("C", "E", "T")
                 .contains(request.getPaymentMethod())) {
 
             throw new ResponseStatusException(

@@ -29,9 +29,9 @@ $env:STAYGRID_DB_TEST = 'true'
 
 ## 결제와 접근 제어
 
-- GET /api/payments/{reservationId}는 기존 내역, GET /api/payments/{reservationId}/amount는 예정 금액을 반환한다. POST /api/payments는 reservationId, paymentAmount, paymentMethod(카드, 간편결제, 계좌이체)를 받는다.
+- GET /api/payments/{reservationId}는 기존 내역, GET /api/payments/{reservationId}/amount는 예정 금액을 반환한다. POST /api/payments는 reservationId, paymentAmount, paymentMethod를 받는다. paymentMethod는 C(카드), E(간편결제), T(계좌이체) 중 하나다. 응답 status는 P(결제대기), S(결제완료), F(결제실패), R(환불완료)로 표시한다.
 - 통합본의 reservation.total_amount가 결제 예정 금액이다. 예약 서비스와 결제 가능 상태를 합의한 후 상태 검사를 추가해야 한다. 결제 시 SELECT FOR UPDATE로 읽은 총액과 다르면 409를 응답한다.
-- 결제 상태를 예약 상태와 함께 저장하려면 예약 담당 서비스가 동일 트랜잭션 안에서 processPayment를 호출하고 반환 상태가 결제완료일 때만 예약을 확정하도록 진입점을 통합한다. 직접 POST 경로에서도 이 절차가 생략되지 않도록 연결한다.
+- 결제 상태를 예약 상태와 함께 저장하려면 예약 담당 서비스가 동일 트랜잭션 안에서 processPayment를 호출하고 반환 상태가 S(결제완료)일 때만 예약을 확정하도록 진입점을 통합한다. 직접 POST 경로에서도 이 절차가 생략되지 않도록 연결한다.
 - 가상 승인기는 기본 성공이다. 승인 거절은 결제실패로 저장하고 재조회 후 재시도한다. 실패 응답의 status도 확인한다. DB 예외는 트랜잭션을 롤백한다. 처리 결과가 불분명하면 내역부터 재조회한다. 완료·환불 건은 다시 결제할 수 없다. 환불은 내부 서비스 전용이다.
 - 1번 담당자의 인증 연결 전에는 외부에 공개하지 않는다. 전체 결제 목록은 관리자만, 개별 결제는 예약 소유자만 접근하도록 제한한다. 객실 변경과 호실·날짜 조회는 관리자 담당 호텔 범위로 제한한다. 타입 ID는 RoomService.getRoomTypeById, 호실 ID는 getRoomById 이후 타입 조회로 소속 호텔을 구한다. 요청 본문의 호텔 번호를 권한 근거로 사용하지 않는다.
 - GET /api/rooms/{roomId}/dates?from=YYYY-MM-DD&until=YYYY-MM-DD는 종료일 제외 최대 1년의 stayDate, reserved만 제공한다. 누락된 날짜는 예약 가능으로 간주하지 않는다. 호실 번호 중복 방지는 같은 호텔 행을 잠그는 서비스 경로에서 적용되므로 직접 SQL 쓰기에는 적용되지 않는다.

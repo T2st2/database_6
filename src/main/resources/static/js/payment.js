@@ -7,6 +7,8 @@ const submit = pay.querySelector('button');
 const message = document.querySelector('#message');
 const amount = document.querySelector('#amount');
 const history = document.querySelector('#history');
+const statusLabels = {P: '결제대기', S: '결제완료', F: '결제실패', R: '환불완료'};
+const methodLabels = {C: '카드', E: '간편결제', T: '계좌이체'};
 let quote;
 
 function reset() {
@@ -21,7 +23,7 @@ function busy(value) {
     submit.disabled = value || !quote;
 }
 function show(payment) {
-    history.textContent = [payment.status, payment.paymentMethod, formatPrice(payment.paymentAmount),
+    history.textContent = [statusLabels[payment.status], methodLabels[payment.paymentMethod], formatPrice(payment.paymentAmount),
         payment.paymentDate?.replace('T',' ')].filter(Boolean).join(' · ');
 }
 number.oninput = reset;
@@ -38,11 +40,11 @@ lookup.onsubmit = async event => {
         });
         if (payment) show(payment);
         else history.textContent = '결제 내역이 없습니다.';
-        if (['결제완료','환불완료'].includes(payment?.status)) {
-            amount.textContent = payment.status;
+        if (['S','R'].includes(payment?.status)) {
+            amount.textContent = statusLabels[payment.status];
             return;
         }
-        if (payment?.status === '결제대기') pay.elements.method.value = payment.paymentMethod;
+        if (payment?.status === 'P') pay.elements.method.value = payment.paymentMethod;
         const paymentAmount = await api(url + '/amount');
         quote = {reservationId, paymentAmount};
         amount.textContent = formatPrice(paymentAmount);
@@ -62,8 +64,8 @@ pay.onsubmit = async event => {
     try {
         const result = await api('/api/payments', 'POST', request);
         show(result);
-        amount.textContent = result.status;
-        message.textContent = result.message + (result.status === '결제실패' ? ' 재시도하려면 다시 조회해 주세요.' : '');
+        amount.textContent = statusLabels[result.status];
+        message.textContent = result.message + (result.status === 'F' ? ' 재시도하려면 다시 조회해 주세요.' : '');
     } catch (error) {
         message.textContent = error.message + ' 결제 내역을 다시 조회해 주세요.';
     } finally { busy(false); }
