@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayGrid - 객실 검색</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+
+    <!-- 상단 메뉴 -->
+    <header class="search-header">
+        <a href="index.html" class="logo">▦ StayGrid</a>
+
+        <nav>
+            <a href="index.html">홈</a>
+            <a href="search.html">호텔 검색</a>
+            <a href="reservation.html">예약 내역</a>
+        </nav>
+        <div class="header-buttons" data-auth></div>
+    </header>
+
+    <main class="search-container">
+
+        <h1>호텔 검색</h1>
+        <p class="search-subtitle">
+            모든 호텔의 예약 가능한 객실을 1박 요금이 낮은 순으로 보여드립니다.
+        </p>
+
+        <!-- 검색 조건 -->
+        <form id="searchForm" class="search-form">
+
+            <label class="form-group">지역 / 호텔명<input name="location" placeholder="전체 호텔"></label>
+            <div class="search-fields">
+
+                <div class="form-group">
+                    <label for="checkIn">체크인</label>
+                    <input type="date"
+                           id="checkIn"
+                           name="checkIn"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="checkOut">체크아웃</label>
+                    <input type="date"
+                           id="checkOut"
+                           name="checkOut"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">객실당 인원</label>
+                    <input type="number"
+                           id="guests"
+                           name="guests"
+                           min="1"
+                           value="2"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomCount">객실 수</label>
+                    <input type="number"
+                           id="roomCount"
+                           name="roomCount"
+                           min="1"
+                           value="1"
+                           required>
+                </div>
+
+            </div>
+
+            <h3>상세 검색 조건</h3>
+
+            <div class="filter-fields">
+
+                <!-- 가격 범위 -->
+                <div class="price-filter">
+
+                    <label>1박 기준 가격 범위</label>
+
+                    <div class="price-values">
+                        <span id="minPriceText">0원</span>
+                        <span id="maxPriceText">1,000,000원 이상</span>
+                    </div>
+
+                <div class="price-range">
+                    <div class="range-track"></div>
+                    <div class="range-progress" id="rangeProgress"></div>
+
+                    <input type="range"
+                            id="minRange"
+                            min="0"
+                            max="1000000"
+                            step="10000"
+                            value="0"
+                            aria-label="최소 가격">
+
+                    <input type="range"
+                            id="maxRange"
+                            min="0"
+                            max="1000000"
+                            step="10000"
+                            value="1000000"
+                            aria-label="최대 가격">
+                </div>
+
+                <div class="range-labels">
+                    <span>0원</span>
+                    <span>100만원 이상</span>
+                </div>
+
+                <input type="hidden" id="minPrice" name="minPrice">
+                <input type="hidden" id="maxPrice" name="maxPrice">
+
+            </div>
+
+            <!-- 침대 유형 -->
+            <div class="form-group">
+                <label for="bedType">침대 유형</label>
+
+                <select id="bedType" name="bedType">
+                    <option value="">전체</option>
+                    <option value="더블">더블</option>
+                    <option value="싱글">싱글</option>
+                    <option value="킹">킹</option>
+                </select>
+            </div>
+
+            </div>
+
+            <div class="search-actions">
+                <button type="reset" class="reset-button">
+                    조건 초기화
+                </button>
+
+                <button type="submit" class="search-button">
+                    객실 검색
+                </button>
+            </div>
+
+        </form>
+
+        <!-- 검색 결과 -->
+        <section class="result-section">
+
+            <div class="result-header">
+                <h2>검색 결과</h2>
+                <span id="resultCount">0개 객실타입</span>
+            </div>
+
+            <div id="searchMessage" role="status">
+                검색 조건을 입력하고 객실을 검색해주세요.
+            </div>
+
+            <div id="searchResults" class="room-list">
+                <!-- JavaScript로 검색 결과 출력 -->
+            </div>
+
+        </section>
+
+        <aside id="bookingSummary" aria-label="선택한 객실" hidden>
+            <div class="selection-info">
+                <strong id="selectedHotel"></strong>
+                <p id="selectedStay"></p>
+                <ul id="selectedTypes"></ul>
+            </div>
+            <div class="selection-total" aria-live="polite">
+                <span id="selectedCount"></span>
+                <strong id="selectedTotal"></strong>
+                <p id="selectionNotice" role="status"></p>
+            </div>
+            <button type="button" class="search-button" id="reserveRooms" disabled>예약하기 →</button>
+        </aside>
+    </main>
+
+    <footer class="search-footer">
+        <p>© 2026 StayGrid. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/search.js"></script>
+
+<script type="module" src="/js/auth.js"></script>
+</body>
+</html>

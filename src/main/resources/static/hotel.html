@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>호텔 상세 | StayGrid</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/search.css">
+  <link rel="stylesheet" href="/css/hotel.css">
+<link rel="stylesheet" href="/css/customer-extra.css"></head>
+<body>
+    <header class="search-header">
+        <a href="index.html" class="logo">▦ StayGrid</a>
+
+        <nav>
+            <a href="index.html">홈</a>
+            <a href="search.html">호텔 검색</a>
+            <a href="reservation.html">예약 내역</a>
+        </nav>
+        <div class="header-buttons" data-auth></div>
+    </header>
+    <main class="search-container">
+        <a id="back" href="/search.html">← 검색 결과로</a>
+        <h1>호텔 상세</h1>
+        <p id="hotelLocation"></p>
+        <img id="cover" alt="호텔 전경">
+        <form class="search-form" id="stayForm" action="/hotel.html" method="get">
+            <input type="hidden" name="hotelId">
+            <label class="form-group">체크인<input type="date" name="checkIn" required></label>
+            <label class="form-group">체크아웃<input type="date" name="checkOut" required></label>
+            <label class="form-group">객실당 인원<input type="number" name="guests" min="1" required></label>
+            <label class="form-group">객실 수<input type="number" name="roomCount" min="1" required></label>
+            <button class="search-button" type="submit">객실 조회</button>
+        </form>
+        <p id="stay" role="status"></p>
+        <h2>객실 선택</h2>
+        <div role="status" id="searchMessage">객실을 조회하고 있습니다.</div>
+        <div id="rooms" class="room-list"></div>
+        <div class="booking-bar">
+            <strong id="selection" aria-live="polite">객실을 선택해 주세요.</strong>
+            <button class="search-button" disabled id="reserve">예약하기 →</button>
+        </div>
+    <section class="hotel-extra"><h2>호텔 공지사항</h2><div id="hotelNotices">조회 중…</div></section><section class="hotel-extra"><h2>고객 리뷰</h2><div id="hotelReviews">조회 중…</div><a href="/review.html">리뷰 작성 →</a></section><section class="hotel-extra"><h2>부대시설 안내</h2><div id="hotelFacilities">조회 중…</div><h2>추가옵션 안내</h2><div id="hotelOptions">조회 중…</div><a href="/facility.html">시설 이용 신청 화면 →</a></section></main><script type="module" src="/js/hotel-extra.js"></script>
+    <script type="module" src="/js/hotel.js"></script>
+<script type="module" src="/js/auth.js"></script>
+</body>
+</html>

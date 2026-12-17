@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayGrid | 호텔 예약</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header class="header">
+    <a href="/index.html" class="logo">▦ StayGrid</a>
+
+    <nav>
+      <a href="/search.html" class="active">호텔찾기</a>
+      <a href="/reservation.html">예약조회</a>
+      
+    </nav>
+
+    <div class="header-buttons" data-auth></div>
+  </header>
+
+  <!-- 호텔 검색 -->
+  <section class="hero">
+    <div class="hero-content">
+      <p>여행과 출장을 더 편리하게</p>
+      <h1>호텔 예약, StayGrid</h1>
+      <p>원하는 호텔을 찾고, 간편하게 예약하세요.</p>
+    </div>
+
+    <form class="search-box" action="/search.html">
+      <div class="search-field">
+        <label for="location">지역 / 호텔명</label>
+        <input id="location" name="location" type="text"
+               placeholder="지역, 호텔명을 검색하세요.">
+      </div>
+
+      <div class="search-field">
+        <label for="checkin">체크인</label>
+        <input id="checkin" name="checkin" type="date" required>
+      </div>
+
+      <div class="search-field">
+        <label for="checkout">체크아웃</label>
+        <input id="checkout" name="checkout" type="date" required>
+      </div>
+
+      <div class="search-field">
+        <label for="guests">객실당 투숙객 수</label>
+        <select id="guests" name="guests">
+          <option value="1">성인 1명</option>
+          <option value="2" selected>성인 2명</option>
+          <option value="3">성인 3명</option>
+          <option value="4">성인 4명</option>
+          <option value="5">성인 5명</option>
+        </select>
+      </div>
+
+      <div class="search-field">
+        <label for="rooms">객실 수</label>
+        <select id="rooms" name="rooms">
+          <option value="1" selected>1개</option>
+          <option value="2">2개</option>
+          <option value="3">3개</option>
+          <option value="4">4개</option>
+          <option value="5">5개</option>
+        </select>
+      </div>
+
+      <button type="submit" class="search-button">⌕ 호텔 검색</button>
+    </form>
+  </section>
+
+
+  <!-- 추천 호텔 -->
+  <main class="container">
+    <div class="section-heading">
+      <div>
+        <h2>인기 호텔 추천</h2>
+        <p>원하는 호텔을 확인하고 객실을 예약해보세요.</p>
+      </div>
+      <a href="/search.html">전체 호텔 보기 →</a>
+    </div>
+
+    <div class="hotel-grid" id="hotelGrid">호텔 조회 중…</div>
+
+    <section class="filter-guide">
+      <div>
+        <h2>원하는 조건으로<br>더 빠르고 정확하게 찾으세요.</h2>
+        <p>다양한 조건으로 내게 맞는 객실을 찾아보세요.</p>
+      </div>
+      <div class="filter-item">침대 구성<br><small>더블, 트윈, 패밀리</small></div>
+      <div class="filter-item">면적<br><small>20㎡, 30㎡, 40㎡ 이상</small></div>
+      <div class="filter-item">인원<br><small>2명, 3명, 4명 이상</small></div>
+      <div class="filter-item">전망<br><small>시티뷰, 오션뷰 등</small></div>
+    </section>
+  </main>
+
+  <footer>© 2026 StayGrid. Hotel Reservation Platform. · <a href="/admin-login.html">관리자 로그인</a></footer>
+
+  <script type="module" src="/js/hotel-cards.js"></script>
+<script type="module" src="/js/auth.js"></script>
+</body>
+</html>

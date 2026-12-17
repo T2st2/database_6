@@ -1,0 +1,25 @@
+#cover { width:100%; height:clamp(155px,24vw,300px); object-fit:cover; border-radius:16px; margin:20px 0; }
+#stay { line-height:1.9; color:#465870; margin-bottom:26px; }
+#back { color:#52677e; display:inline-block; margin-bottom:20px; }
+.room-card:has([aria-pressed=true]) { border-color:#176859; box-shadow:0 0 0 1px #176859; }
+.detail-button { border:0; }
+.detail-button[aria-pressed=true] { background:#176859; }
+.detail-button[aria-pressed=true]::after { content:" ✓"; }
+.booking-bar { position:sticky; bottom:0; display:flex; align-items:center; gap:20px; justify-content:space-between; background:white; padding:20px; box-shadow:0 -4px 20px #18365312; margin-top:18px; border-radius:12px; }
+#selection { overflow-wrap:anywhere; }
+#reserve { flex:none; }
+@media(max-width:520px) { .booking-bar { flex-direction:column; gap:10px; } #reserve { width:100%; } }
+
+#hotelLocation { color:#52677e; line-height:1.6; }
+#stayForm { display:grid; grid-template-columns:1.4fr 1.4fr 1fr 1fr auto; gap:16px; align-items:end; padding:20px; margin-bottom:14px; }
+#stayForm label { font-size:14px; font-weight:600; }
+#stayForm input { font-weight:400; }
+#stayForm .search-button { padding-inline:20px; }
+@media(max-width:920px) {
+    #stayForm { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #stayForm button { grid-column:1/-1; }
+}
+@media(max-width:480px) {
+    #stayForm { gap:12px; padding:14px; }
+    #stayForm label:nth-of-type(-n+2) { grid-column:1/-1; }
+}

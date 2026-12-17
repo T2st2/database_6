@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>객실 관리 | StayGrid 관리자</title><link rel="stylesheet" href="/css/room-tools.css"><link rel="stylesheet" href="/css/admin.css"></head><body data-page="admin-room"><header class="admin-top"><a href="/admin.html">▦ StayGrid <small>ADMIN</small></a><div><a href="/index.html">고객 홈페이지</a> <button id="adminLogout">로그아웃</button></div></header><div class="admin-layout"><aside><nav><a href="/admin.html">대시보드</a><a href="/admin-hotel.html">호텔 정보</a><a href="/admin-room.html" aria-current="page">객실 관리</a><a href="/admin-reservation.html">예약 관리</a><a href="/admin-payment.html">결제 관리</a><a href="/admin-notice.html">공지사항</a><a href="/admin-review.html">리뷰 관리</a><a href="/admin-option.html">추가옵션</a><a href="/admin-facility.html">부대시설</a><a href="/admin-facility-usage.html">시설 이용</a></nav></aside><main id="admin-main" hidden><div class="page-heading"><p>HOTEL MANAGEMENT</p><h1>객실 관리</h1><label>담당 호텔<select id="managedHotelSelect"></select></label></div><p id="adminMessage" role="status"></p><div class="pending">객실 조회 및 날짜 확인은 연동되어 있습니다. 객실 변경 API의 서버측 관리자 권한 검증이 완료될 때까지 등록·수정·삭제는 잠겨 있습니다.</div><div id="room-admin">
+    <h1><span id="managedHotel"></span> 객실 관리</h1>
+    <p role="status" id="notice"></p>
+    <section>
+        <h2>객실타입 관리</h2>
+        <div class="row">
+            <label>객실타입<select id="types"></select></label>
+            <button type="button" class="secondary" id="newType">＋ 새 타입</button>
+        </div>
+        <form id="typeEdit">
+            <div class="grid">
+                <label>객실타입명<input required name="typeName" maxlength="100"></label>
+                <label>면적 (㎡)<input required name="area" type="number" min="0.1" max="9999.9" step="0.1"></label>
+                <label>침대 구성<input required name="bedType" maxlength="100"></label>
+                <label>기준인원<input required name="baseCapacity" type="number" min="1"></label>
+                <label>최대인원<input required name="maxCapacity" type="number" min="1"></label>
+                <label>1박 가격 (원)<input required name="basePrice" type="number" min="0" max="9999999999"></label>
+                <label class="wide">객실 설명<textarea required name="description" maxlength="500"></textarea></label>
+            </div>
+            <button>타입 등록</button>
+            <button class="danger" type="button" id="deleteType">타입 삭제</button>
+        </form>
+    </section>
+    <section id="inventory" hidden>
+        <h2>호실 관리</h2>
+        <form class="row" id="roomEdit">
+            <label>등록된 호실<select id="rooms"></select></label>
+            <label>호실<input name="roomNumber" maxlength="20" required></label>
+            <button>호실 등록</button>
+            <button type="button" id="deleteRoom" class="danger">호실 삭제</button>
+        </form>
+    </section>
+    <section id="calendar" hidden>
+        <h2>객실날짜</h2>
+        <form class="row" id="period">
+            <label>조회 시작일<input type="date" required name="from"></label>
+            <label>종료일 (미포함)<input type="date" required name="until"></label>
+            <button>조회</button>
+        </form>
+        <p id="summary"></p>
+        <div id="dates"></div>
+    </section>
+</div></main></div><p id="gateMessage" role="status"></p><script type="module" src="/js/admin-room.js"></script></body></html>

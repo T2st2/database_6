@@ -1,0 +1,2 @@
+import {api} from './stay.js';
+const f=document.querySelector('#login');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;try{await api('/api/auth/managers/login','POST',Object.fromEntries(new FormData(f)));sessionStorage.removeItem('managedHotelId');location.replace('/admin.html');}catch(err){document.querySelector('#message').textContent=err.message;}finally{b.disabled=false;}};
